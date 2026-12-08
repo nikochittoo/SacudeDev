@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo: SACUDE GUARD — Sacude Devs</title>
+  <meta name="description" content="Demo conceptual de una plataforma web de seguridad inteligente: alarmas, sensores, alertas y administración de dispositivos." />
+  <meta name="theme-color" content="#0f011c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="../assets/img/logo/icon.ico" />
+  <link rel="stylesheet" href="../assets/css/demo-base.css" />
+  <link rel="stylesheet" href="../assets/css/demo-app-web.css" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQPWE0GSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WQPWE0GSKB');
+  </script>
+</head>
+<body class="demo">
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a href="../index.html" class="demo-logo"><img src="../assets/img/logo/Naranja.webp" alt="" width="36" height="23"><span>Sacude<span class="accent">Devs</span></span></a>
+      <span class="demo-badge">Demo conceptual</span>
+      <div class="demo-top-actions">
+        <a href="../index.html#servicios" class="demo-link">← Volver al sitio</a>
+        <a href="../index.html?servicio=app-web#cotizador" class="demo-btn">Quiero una app así</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage stage--split" id="stage" data-view="cliente">
+    <section class="intro">
+      <span class="demo-badge intro-badge">Demo conceptual</span>
+      <h1>Así funciona una App Web</h1>
+      <p>Explorá SACUDE GUARD: una plataforma de seguridad inteligente para supervisar alarmas, sensores y ambientes desde un único lugar. Probá la experiencia de usuario y después ingresá al panel de administración.</p>
+      <details class="intro-steps-wrap" id="introSteps" open>
+        <summary>Cómo probar la demo</summary>
+        <ol class="intro-steps">
+          <li><strong>Explorá el sistema</strong>: activá o desactivá la alarma y revisá los sensores.</li>
+          <li><strong>Simulá un evento</strong>: generá una alerta de humo, movimiento, apertura o fuga de agua.</li>
+          <li><strong>Administrá la plataforma</strong>: agregá dispositivos, cambiá su estado y consultá el historial.</li>
+        </ol>
+      </details>
+    </section>
+
+    <div class="view-switch" role="tablist" aria-label="Elegí qué vista ver">
+      <button type="button" role="tab" id="swCliente" aria-selected="true" aria-controls="vistaCliente">🛡️ Usuario</button>
+      <button type="button" role="tab" id="swLocal" aria-selected="false" aria-controls="vistaLocal">📊 Administración <span class="badge" id="swBadge" hidden>0</span></button>
+    </div>
+
+    <div class="stage-grid">
+      <!-- ===== Lo que ve el usuario ===== -->
+      <div class="view view-cliente" id="vistaCliente" role="tabpanel" aria-labelledby="swCliente">
+        <div class="browser">
+          <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url" aria-hidden="true">🔒 guard.sacude.example</span></div>
+          <div class="lp-screen sg-screen" id="lp" data-tema="oscuro" data-color="verde">
+            <div class="lp-scroll sg-scroll" id="lpScroll">
+              <header class="sg-nav" id="lpNav">
+                <div class="sg-nav-row">
+                  <span class="sg-brand"><span class="sg-mark">S</span><span>SACUDE <b>GUARD</b></span></span>
+                  <nav class="sg-links" aria-label="Navegación"><a href="#sg-overview" data-go="sg-overview">Resumen</a><a href="#sg-devices" data-go="sg-devices">Dispositivos</a><a href="#sg-events" data-go="sg-events">Actividad</a></nav>
+                  <span class="sg-live"><i></i> Sistema en línea</span>
+                </div>
+              </header>
+
+              <section class="sg-welcome" id="sg-overview">
+                <div><p class="sg-eyebrow">CENTRO DE SEGURIDAD · RESIDENCIA</p><h1>Tu hogar, <span>bajo control.</span></h1><p>Monitoreá tus ambientes y respondé ante cualquier evento desde un solo lugar.</p></div>
+                <div class="sg-protected" id="protectedCard"><span class="sg-shield">⌑</span><div><small>ESTADO DEL SISTEMA</small><strong id="alarmState">Protección activa</strong><span id="alarmSince">Última actualización: ahora</span></div></div>
+              </section>
+
+              <section class="sg-quickbar">
+                <div><span class="sg-dot good" id="systemDot"></span><span id="systemSummary">Todos los sistemas funcionan correctamente</span></div>
+                <button type="button" class="sg-alarm-btn is-armed" id="alarmToggle">Desactivar alarma</button>
+              </section>
+
+              <section class="sg-metrics" aria-label="Resumen de dispositivos">
+                <article><span class="sg-metric-icon">⌂</span><div><small>Dispositivos</small><strong id="metricDevices">8</strong><em>registrados</em></div></article>
+                <article><span class="sg-metric-icon">✓</span><div><small>En línea</small><strong id="metricOnline">7</strong><em>conectados</em></div></article>
+                <article><span class="sg-metric-icon">◉</span><div><small>Alertas hoy</small><strong id="metricAlerts">0</strong><em>eventos detectados</em></div></article>
+              </section>
+
+              <section class="sg-section" id="sg-devices">
+                <div class="sg-section-head"><div><p class="sg-eyebrow">MONITOREO EN TIEMPO REAL</p><h2>Tus dispositivos</h2></div><span class="sg-count" id="deviceCount">8 dispositivos</span></div>
+                <div class="sg-device-grid" id="deviceGrid"></div>
+              </section>
+
+              <section class="sg-section sg-simulate">
+                <div class="sg-section-head"><div><p class="sg-eyebrow">ENTORNO DE PRUEBA</p><h2>Simular una alerta</h2></div><span class="sg-demo-tag">Solo demostración</span></div>
+                <p>Generá un evento ficticio para ver cómo responde el panel y cómo se registra en la actividad.</p>
+                <div class="sg-sim-buttons">
+                  <button type="button" data-simulate="smoke">♨ Detector de humo</button>
+                  <button type="button" data-simulate="motion">◉ Movimiento</button>
+                  <button type="button" data-simulate="door">⌑ Apertura</button>
+                  <button type="button" data-simulate="water">≋ Fuga de agua</button>
+                  <button type="button" data-simulate="gas">◎ Gas</button>
+                </div>
+              </section>
+
+              <section class="sg-section" id="sg-events">
+                <div class="sg-section-head"><div><p class="sg-eyebrow">REGISTRO DEL SISTEMA</p><h2>Actividad reciente</h2></div><button class="sg-text-btn" type="button" data-show-admin="events">Ver historial completo →</button></div>
+                <div class="sg-event-list" id="recentEvents"></div>
+              </section>
+              <footer class="sg-foot">SACUDE GUARD · Plataforma conceptual de seguridad inteligente</footer>
+            </div>
+            <div class="lp-toast sg-toast" id="lpToast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Panel de administración ===== -->
+      <div class="view view-local" id="vistaLocal" role="tabpanel" aria-labelledby="swLocal">
+        <aside class="panel sg-panel" aria-label="Panel de administración">
+          <div class="pn-head"><div><h2>Administración del sistema</h2><p>Gestioná dispositivos, estados y eventos de seguridad.</p></div><button type="button" class="pn-reset" id="pnReset">Reiniciar demo</button></div>
+          <div class="kpis" aria-label="Resumen del sistema">
+            <div class="kpi"><small>Dispositivos</small><strong id="kpiDevices">8</strong></div>
+            <div class="kpi"><small>En línea</small><strong id="kpiOnline">7</strong></div>
+            <div class="kpi"><small>Alertas</small><strong id="kpiAlerts">0</strong></div>
+          </div>
+          <div class="pn-tabs" role="tablist" aria-label="Secciones de administración">
+            <button type="button" class="pn-tab" role="tab" id="tabContenido" aria-selected="true" aria-controls="paneContenido">Resumen</button>
+            <button type="button" class="pn-tab" role="tab" id="tabDiseno" aria-selected="false" aria-controls="paneDiseno">Dispositivos</button>
+            <button type="button" class="pn-tab" role="tab" id="tabLeads" aria-selected="false" aria-controls="paneLeads">Eventos <span class="badge" id="pnBadge" hidden>0</span></button>
+            <button type="button" class="pn-tab" role="tab" id="tabResultados" aria-selected="false" aria-controls="paneResultados">Configuración</button>
+          </div>
+          <div class="pn-body">
+            <div id="paneContenido" role="tabpanel" aria-labelledby="tabContenido"></div>
+            <div id="paneDiseno" role="tabpanel" aria-labelledby="tabDiseno" hidden></div>
+            <div id="paneLeads" role="tabpanel" aria-labelledby="tabLeads" hidden></div>
+            <div id="paneResultados" role="tabpanel" aria-labelledby="tabResultados" hidden></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <p class="demo-foot">SACUDE GUARD es una simulación conceptual. Los sensores, las alarmas y las notificaciones funcionan con datos ficticios dentro del navegador; no hay conexión con dispositivos físicos ni servicios de emergencia.<br><a href="../index.html?servicio=app-web#cotizador" class="demo-btn">Quiero una app web así</a></p>
+  </main>
+  <script src="../assets/js/demo-app-web.js"></script>
+</body>
+</html>

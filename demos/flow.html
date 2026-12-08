@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo: SACUDE FLOW — Sacude Devs</title>
+  <meta name="description" content="Demo conceptual de SACUDE FLOW: gestión de proyectos, equipos y tareas." />
+  <meta name="theme-color" content="#0f011c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="../assets/img/logo/icon.ico" />
+  <link rel="stylesheet" href="../assets/css/demo-base.css" />
+  <link rel="stylesheet" href="../assets/css/demo-flow.css" />
+</head>
+<body class="demo">
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a href="../index.html" class="demo-logo">
+        <img src="../assets/img/logo/Naranja.webp" alt="" width="36" height="23">
+        <span>Sacude<span class="accent">Devs</span></span>
+      </a>
+      <span class="demo-badge">Demo conceptual</span>
+      <div class="demo-top-actions">
+        <a href="../index.html#servicios" class="demo-link">← Volver al sitio</a>
+        <a href="../index.html?servicio=software#cotizador" class="demo-btn">Quiero un sistema así</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage stage--split" id="stage" data-view="cliente">
+    <section class="intro">
+      <span class="demo-badge intro-badge">Demo conceptual</span>
+      <h1>Organizá el trabajo. Hacé que fluya.</h1>
+      <p>SACUDE FLOW centraliza proyectos, tareas y equipos en un solo lugar. Probá la experiencia del equipo y después entrá al panel de administración.</p>
+      <details class="intro-steps-wrap" id="introSteps" open>
+        <summary>Cómo probar la demo</summary>
+        <ol class="intro-steps">
+          <li>Creá tareas, cambiales el estado y asignales responsables.</li>
+          <li>Revisá el avance de los proyectos y la actividad del equipo.</li>
+          <li>Entrá al panel para administrar proyectos, integrantes y reportes.</li>
+        </ol>
+      </details>
+    </section>
+
+    <div class="view-switch" role="tablist" aria-label="Elegí qué vista ver">
+      <button type="button" role="tab" id="swCliente" aria-selected="true" aria-controls="vistaCliente">🗂️ Espacio de trabajo</button>
+      <button type="button" role="tab" id="swLocal" aria-selected="false" aria-controls="vistaLocal">📊 Administración <span class="badge" id="swBadge" hidden>0</span></button>
+    </div>
+
+    <div class="stage-grid">
+      <div class="view view-cliente" id="vistaCliente" role="tabpanel" aria-labelledby="swCliente">
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="browser-url" aria-hidden="true">🔒 flow.sacude.example</span>
+          </div>
+          <div class="lp-screen flow-screen" id="flowApp">
+            <div class="flow-shell">
+              <aside class="flow-sidebar">
+                <a class="flow-brand" href="#"><span class="flow-brand-mark">F</span><span>FLOW</span></a>
+                <div class="flow-workspace"><small>ESPACIO DE TRABAJO</small><strong>Estudio Sacude <span>⌄</span></strong></div>
+                <nav class="flow-nav" aria-label="Navegación principal">
+                  <button class="is-active" data-section="board">▦ <span>Mi tablero</span></button>
+                  <button data-section="projects">▣ <span>Proyectos</span></button>
+                  <button data-section="team">♧ <span>Equipo</span></button>
+                  <button data-section="activity">◷ <span>Actividad</span></button>
+                </nav>
+                <div class="flow-side-bottom"><div class="flow-avatar">NB</div><div><strong>Nicolás Brito</strong><small>Administrador</small></div><button id="userMenu" aria-label="Menú de usuario">···</button></div>
+              </aside>
+              <section class="flow-main">
+                <header class="flow-topbar">
+                  <div><span class="flow-crumb">Espacio de trabajo /</span> <strong id="sectionTitle">Mi tablero</strong></div>
+                  <div class="flow-top-actions"><span class="flow-online"><i></i> Equipo activo</span><button id="openCreate" class="flow-primary">＋ Nueva tarea</button></div>
+                </header>
+                <div class="flow-content">
+                  <section id="sectionBoard" class="flow-section">
+                    <div class="flow-heading"><div><p class="flow-eyebrow">LUNES, 8 DE DICIEMBRE</p><h1>Buen día, Nicolás <span>✦</span></h1><p>Este es el resumen de lo que está pasando en tu equipo.</p></div><div class="flow-heading-actions"><button class="flow-secondary" id="filterTasks">☷ <span>Filtrar</span></button><button class="flow-secondary" id="sortTasks">↕ <span>Ordenar</span></button></div></div>
+                    <div class="flow-stats">
+                      <article><span class="stat-icon purple">▦</span><div><small>Tareas asignadas</small><strong id="statTotal">12</strong><em>En todos los proyectos</em></div></article>
+                      <article><span class="stat-icon green">✓</span><div><small>Completadas</small><strong id="statDone">5</strong><em class="positive">Buen ritmo de trabajo</em></div></article>
+                      <article><span class="stat-icon amber">◷</span><div><small>Vencen pronto</small><strong id="statDue">3</strong><em>Próximos 3 días</em></div></article>
+                    </div>
+                    <div class="flow-board-head"><div><h2>Tablero de tareas</h2><span id="taskCounter">12 tareas</span></div><div class="flow-members"><span class="mini-avatar a1">NB</span><span class="mini-avatar a2">VM</span><span class="mini-avatar a3">JP</span><span class="mini-avatar more">+2</span></div></div>
+                    <div class="flow-board" id="kanbanBoard">
+                      <section class="flow-column" data-status="todo"><header><span><i class="dot todo"></i>Por hacer</span><b id="countTodo">3</b></header><div class="flow-task-list" id="listTodo"></div><button class="flow-add-task" data-add-status="todo">＋ Agregar tarea</button></section>
+                      <section class="flow-column" data-status="doing"><header><span><i class="dot doing"></i>En progreso</span><b id="countDoing">3</b></header><div class="flow-task-list" id="listDoing"></div><button class="flow-add-task" data-add-status="doing">＋ Agregar tarea</button></section>
+                      <section class="flow-column" data-status="done"><header><span><i class="dot done"></i>Completadas</span><b id="countDone">2</b></header><div class="flow-task-list" id="listDone"></div><button class="flow-add-task" data-add-status="done">＋ Agregar tarea</button></section>
+                    </div>
+                  </section>
+                  <section id="sectionProjects" class="flow-section" hidden><div class="flow-heading"><div><p class="flow-eyebrow">PLANIFICACIÓN</p><h1>Proyectos</h1><p>Una vista general de los trabajos del equipo.</p></div><button class="flow-primary" id="newProject">＋ Nuevo proyecto</button></div><div class="flow-project-grid" id="projectGrid"></div></section>
+                  <section id="sectionTeam" class="flow-section" hidden><div class="flow-heading"><div><p class="flow-eyebrow">COLABORACIÓN</p><h1>Equipo</h1><p>Personas que hacen que las cosas sucedan.</p></div></div><div class="flow-team-grid" id="teamGrid"></div></section>
+                  <section id="sectionActivity" class="flow-section" hidden><div class="flow-heading"><div><p class="flow-eyebrow">ÚLTIMOS MOVIMIENTOS</p><h1>Actividad</h1><p>Todo lo que ocurre en tus proyectos.</p></div></div><div class="flow-activity-list" id="activityList"></div></section>
+                </div>
+              </section>
+            </div>
+            <div class="flow-toast" id="flowToast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view view-local" id="vistaLocal" role="tabpanel" aria-labelledby="swLocal">
+        <aside class="panel" aria-label="Panel de administración de SACUDE FLOW">
+          <div class="pn-head"><div><h2>Administración de FLOW</h2><p>Gestioná el espacio de trabajo y consultá su rendimiento.</p></div><button class="pn-reset" id="resetDemo">Reiniciar demo</button></div>
+          <div class="kpis" aria-label="Resumen"><div class="kpi"><small>Proyectos</small><strong id="kpiProjects">4</strong></div><div class="kpi"><small>Tareas activas</small><strong id="kpiActive">6</strong></div><div class="kpi"><small>Completadas</small><strong id="kpiCompleted">5</strong></div></div>
+          <div class="pn-tabs" role="tablist" aria-label="Secciones administrativas">
+            <button type="button" class="pn-tab" role="tab" id="tabContenido" aria-selected="true" aria-controls="paneContenido">Resumen</button>
+            <button type="button" class="pn-tab" role="tab" id="tabDiseno" aria-selected="false" aria-controls="paneDiseno">Proyectos</button>
+            <button type="button" class="pn-tab" role="tab" id="tabLeads" aria-selected="false" aria-controls="paneLeads">Equipo</button>
+            <button type="button" class="pn-tab" role="tab" id="tabResultados" aria-selected="false" aria-controls="paneResultados">Reportes</button>
+          </div>
+          <div class="pn-body"><div id="paneContenido" role="tabpanel" aria-labelledby="tabContenido"></div><div id="paneDiseno" role="tabpanel" aria-labelledby="tabDiseno" hidden></div><div id="paneLeads" role="tabpanel" aria-labelledby="tabLeads" hidden></div><div id="paneResultados" role="tabpanel" aria-labelledby="tabResultados" hidden></div></div>
+        </aside>
+      </div>
+    </div>
+    <p class="demo-foot">SACUDE FLOW es un producto ficticio creado para esta demo. Los proyectos, integrantes y movimientos son datos de ejemplo; los cambios se mantienen únicamente durante esta sesión del navegador.<br><a href="../index.html?servicio=software#cotizador" class="demo-btn">Quiero un sistema así para mi negocio</a></p>
+  </main>
+  <script src="../assets/js/demo-flow.js"></script>
+</body>
+</html>
