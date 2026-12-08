@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo: Landing Page — Sacude Devs</title>
+  <meta name="description" content="Demo conceptual de una landing page de preventa: animaciones, interacción y captura de leads, con el panel donde se cambia el titular, el color y la oferta en vivo y se compara qué titular convierte más." />
+  <meta name="theme-color" content="#0f011c" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="../assets/img/logo/icon.ico" />
+  <link rel="stylesheet" href="../assets/css/demo-base.css" />
+  <link rel="stylesheet" href="../assets/css/demo-landing.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WQPWE0GSKB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-WQPWE0GSKB');
+  </script>
+</head>
+
+<body class="demo">
+
+  <header class="demo-top">
+    <div class="demo-top-inner">
+      <a href="../index.html" class="demo-logo">
+        <img src="../assets/img/logo/Naranja.webp" alt="" width="36" height="23">
+        <span>Sacude<span class="accent">Devs</span></span>
+      </a>
+      <span class="demo-badge">Demo conceptual</span>
+      <div class="demo-top-actions">
+        <a href="../index.html#servicios" class="demo-link">← Volver al sitio</a>
+        <a href="../index.html?servicio=landing#cotizador" class="demo-btn">Quiero una landing así</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage stage--split" id="stage" data-view="cliente">
+
+    <section class="intro">
+      <span class="demo-badge intro-badge">Demo conceptual</span>
+      <h1>Así se ve una Landing Page</h1>
+      <p>Probá los dos lados: una landing de preventa pensada para convertir, con animaciones e interacción, y el panel de campaña donde se cambia todo en vivo y se compara qué titular funciona mejor.</p>
+      <details class="intro-steps-wrap" id="introSteps" open>
+        <summary>Cómo probar la demo</summary>
+        <ol class="intro-steps">
+          <li><strong>Jugá con la landing</strong>: cambiá la temperatura y el color del producto, y reservá el tuyo.</li>
+          <li>Mirá cómo <strong>llega el lead</strong> al panel y cómo cambian las métricas.</li>
+          <li><strong>Cambiá el titular, el color o la oferta</strong> en el panel: la landing se actualiza al instante.</li>
+        </ol>
+      </details>
+    </section>
+
+    <div class="view-switch" role="tablist" aria-label="Elegí qué vista ver">
+      <button type="button" role="tab" id="swCliente" aria-selected="true" aria-controls="vistaCliente">🚀 Landing</button>
+      <button type="button" role="tab" id="swLocal" aria-selected="false" aria-controls="vistaLocal">📊 Panel <span class="badge" id="swBadge" hidden>0</span></button>
+    </div>
+
+    <div class="stage-grid">
+
+      <!-- ===== Lo que ve el visitante ===== -->
+      <div class="view view-cliente" id="vistaCliente" role="tabpanel" aria-labelledby="swCliente">
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="browser-url" aria-hidden="true">🔒 kuma.example</span>
+          </div>
+
+          <div class="lp-screen" id="lp" data-tema="claro" data-color="naranja">
+            <div class="lp-scroll" id="lpScroll">
+
+              <header class="lp-nav" id="lpNav">
+                <div class="lp-nav-row">
+                  <span class="lp-brand"><span class="mark" aria-hidden="true">K</span>Kuma</span>
+                  <nav class="lp-links" aria-label="Menú de la página">
+                    <a href="#lp-producto" data-go="lp-producto">Producto</a>
+                    <a href="#lp-como" data-go="lp-como">Cómo funciona</a>
+                    <a href="#lp-packs" data-go="lp-packs">Packs</a>
+                    <a href="#lp-faq" data-go="lp-faq">Preguntas</a>
+                  </nav>
+                  <button type="button" class="lp-btn is-small" data-reservar="" id="lpNavCta">Reservar</button>
+                </div>
+                <div class="lp-banner" id="lpBanner" aria-live="polite"></div>
+              </header>
+
+              <section class="lp-hero" id="lp-inicio">
+                <span class="lp-blob b1" aria-hidden="true"></span>
+                <span class="lp-blob b2" aria-hidden="true"></span>
+                <div class="lp-hero-text">
+                  <span class="lp-pill" id="lpPill"></span>
+                  <h1 id="lpTitulo" aria-live="polite"></h1>
+                  <p class="lp-lead" id="lpBajada"></p>
+                  <div class="lp-actions">
+                    <button type="button" class="lp-btn" data-reservar="" id="lpHeroCta"></button>
+                    <button type="button" class="lp-btn is-ghost" data-go="lp-como">Ver cómo funciona</button>
+                  </div>
+                  <ul class="lp-trust">
+                    <li>🚚 Envío gratis</li>
+                    <li>↩️ 30 días para devolverlo</li>
+                    <li>🔋 Carga USB-C</li>
+                  </ul>
+                </div>
+                <div class="lp-hero-visual">
+                  <div class="lp-product" id="lpProduct"></div>
+                  <div class="lp-swatches" role="radiogroup" aria-label="Color del Kuma" id="lpSwatches"></div>
+                </div>
+              </section>
+
+              <section class="lp-section" id="lp-producto">
+                <div class="reveal">
+                  <p class="lp-eyebrow">El producto</p>
+                  <h2>Pensado para tomar mejor</h2>
+                  <p class="lp-sub">Tres cosas que cambian tu día a día.</p>
+                </div>
+                <div class="lp-benefits">
+                  <article class="lp-benefit reveal" style="--d:.05s"><span class="ico" aria-hidden="true">🌡️</span><h3>Temperatura exacta</h3><p>Elegís los grados y Kuma los mantiene, sin pasarse ni quedarse corto.</p></article>
+                  <article class="lp-benefit reveal" style="--d:.15s"><span class="ico" aria-hidden="true">⏱️</span><h3>Hasta 24 horas</h3><p>La misma temperatura de la mañana a la noche, con una sola carga.</p></article>
+                  <article class="lp-benefit reveal" style="--d:.25s"><span class="ico" aria-hidden="true">🎒</span><h3>Va con vos</h3><p>Liviano, a prueba de golpes y con tapa que no gotea.</p></article>
+                </div>
+
+                <div class="lp-temp reveal">
+                  <div class="lp-temp-copy">
+                    <h3>Probalo: elegí tu temperatura</h3>
+                    <p>Movela y mirá cómo reacciona el producto de arriba.</p>
+                    <label for="lpTemp" class="lp-temp-label">Temperatura: <strong id="lpTempVal">80 °C</strong></label>
+                    <input type="range" id="lpTemp" min="40" max="90" step="5" value="80" aria-describedby="lpTempHint" />
+                    <p class="lp-temp-hint" id="lpTempHint" aria-live="polite"></p>
+                  </div>
+                  <div class="lp-temp-dial" id="lpDial" aria-hidden="true"><span id="lpDialNum">80°</span></div>
+                </div>
+              </section>
+
+              <section class="lp-section lp-how" id="lp-como">
+                <div class="reveal">
+                  <p class="lp-eyebrow">Cómo funciona</p>
+                  <h2>Simple, de principio a fin</h2>
+                </div>
+                <ol class="lp-steps">
+                  <li class="reveal" style="--d:.05s"><span class="n">1</span><div><h3>Cargalo</h3><p>Con cualquier cable USB-C, en un rato está listo.</p></div></li>
+                  <li class="reveal" style="--d:.15s"><span class="n">2</span><div><h3>Elegí los grados</h3><p>Girás la tapa y el display te muestra la temperatura.</p></div></li>
+                  <li class="reveal" style="--d:.25s"><span class="n">3</span><div><h3>Disfrutalo</h3><p>Tomá a tu ritmo: el agua se mantiene como la elegiste.</p></div></li>
+                </ol>
+              </section>
+
+              <section class="lp-section lp-specs" id="lp-specs">
+                <div class="lp-spec-grid">
+                  <div class="lp-spec reveal" style="--d:.0s"><b data-count="24">24</b><span>horas de temperatura</span></div>
+                  <div class="lp-spec reveal" style="--d:.1s"><b data-count="750">750</b><span>ml de capacidad</span></div>
+                  <div class="lp-spec reveal" style="--d:.2s"><b data-count="90">90</b><span>°C máximos</span></div>
+                  <div class="lp-spec reveal" style="--d:.3s"><b data-count="3">3</b><span>modos de uso</span></div>
+                </div>
+              </section>
+
+              <section class="lp-section" id="lp-packs">
+                <div class="reveal">
+                  <p class="lp-eyebrow">Preventa</p>
+                  <h2>Elegí tu pack</h2>
+                  <p class="lp-sub" id="lpPacksSub"></p>
+                </div>
+                <div class="lp-packs" id="lpPacks" role="radiogroup" aria-label="Elegí un pack"></div>
+              </section>
+
+              <section class="lp-section" id="lp-faq">
+                <div class="reveal">
+                  <p class="lp-eyebrow">Preguntas frecuentes</p>
+                  <h2>Lo que nos preguntan</h2>
+                </div>
+                <div class="lp-faq reveal" id="lpFaq"></div>
+              </section>
+
+              <section class="lp-section lp-reserva" id="lp-reserva">
+                <div class="lp-reserva-card reveal">
+                  <div id="lpFormWrap"></div>
+                </div>
+              </section>
+
+              <footer class="lp-foot">Kuma es un producto ficticio · Demo de Sacude Devs</footer>
+            </div>
+
+            <div class="lp-sticky" id="lpSticky" aria-hidden="true">
+              <span class="lp-sticky-txt"><b>Kuma</b> · <span id="lpStickyPrice"></span></span>
+              <button type="button" class="lp-btn is-small" data-reservar="" id="lpStickyCta" tabindex="-1"></button>
+            </div>
+            <div class="lp-toast" id="lpToast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Lo que ve el equipo de marketing ===== -->
+      <div class="view view-local" id="vistaLocal" role="tabpanel" aria-labelledby="swLocal">
+        <aside class="panel" aria-label="Panel de campaña">
+          <div class="pn-head">
+            <div>
+              <h2>Panel de campaña</h2>
+              <p>Los cambios se ven al instante en la landing.</p>
+            </div>
+            <button type="button" class="pn-reset" id="pnReset">Reiniciar demo</button>
+          </div>
+
+          <div class="kpis" aria-label="Resumen de la campaña">
+            <div class="kpi"><small>Visitas</small><strong id="kpiVis">0</strong></div>
+            <div class="kpi"><small>Leads</small><strong id="kpiLeads">0</strong></div>
+            <div class="kpi"><small>Conversión</small><strong id="kpiConv">0%</strong></div>
+          </div>
+
+          <div class="pn-tabs" role="tablist" aria-label="Secciones del panel">
+            <button type="button" class="pn-tab" role="tab" id="tabContenido" aria-selected="true" aria-controls="paneContenido">Contenido</button>
+            <button type="button" class="pn-tab" role="tab" id="tabDiseno" aria-selected="false" aria-controls="paneDiseno">Diseño</button>
+            <button type="button" class="pn-tab" role="tab" id="tabLeads" aria-selected="false" aria-controls="paneLeads">Leads <span class="badge" id="pnBadge" hidden>0</span></button>
+            <button type="button" class="pn-tab" role="tab" id="tabResultados" aria-selected="false" aria-controls="paneResultados">Resultados</button>
+          </div>
+
+          <div class="pn-body">
+            <div id="paneContenido" role="tabpanel" aria-labelledby="tabContenido"></div>
+            <div id="paneDiseno" role="tabpanel" aria-labelledby="tabDiseno" hidden></div>
+            <div id="paneLeads" role="tabpanel" aria-labelledby="tabLeads" hidden></div>
+            <div id="paneResultados" role="tabpanel" aria-labelledby="tabResultados" hidden></div>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+
+    <p class="demo-foot">
+      Kuma es un producto ficticio creado para esta demo. Las visitas y los primeros leads son datos de ejemplo; los leads que cargues vos no se envían a ningún lado ni se guardan al cerrar la página.
+      <br>
+      <a href="../index.html?servicio=landing#cotizador" class="demo-btn">Quiero una landing así para mi campaña</a>
+    </p>
+  </main>
+
+  <script src="../assets/js/demo-landing.js"></script>
+</body>
+</html>
