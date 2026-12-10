@@ -611,10 +611,17 @@ h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
   background: var(--violet-dark);
 }
 
+.container-servicios {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 .servicios-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, minmax(290px, 1fr));
+  gap: 1rem;
 }
 
 .servicio-card {

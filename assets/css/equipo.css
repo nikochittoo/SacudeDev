@@ -906,10 +906,11 @@ h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
   text-align: center;
 }
 
-.footer-bottom p {
-  color: var(--muted);
-  font-size: .82rem;
-}
+.footer-bottom p { color: var(--muted); font-size: .82rem; }
+
+.footer-bottom p a { color: var(--muted); }
+
+.footer-bottom p a:hover { color: var(--light); }
 
 /* ---------- SCROLL ANIMATIONS ---------- */
 .fade-in {
