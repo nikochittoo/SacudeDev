@@ -701,6 +701,18 @@ h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
   border: 1px solid rgba(238, 237, 238, 0.25);
 }
 
+.nivel-app {
+  background: rgba(43, 34, 94, 0.1);
+  color: #6a5ac4;
+  border: 1px solid rgba(106, 90, 196, 0.25);
+}
+
+.nivel-otros {
+  background: rgba(50, 104, 63, 0.1);
+  color: #0da33f;
+  border: 1px solid rgba(13, 163, 63, 0.25);
+}
+
 .nivel-pyme {
   background: rgba(234, 51, 219, 0.1);
   color: #fa8be2;
