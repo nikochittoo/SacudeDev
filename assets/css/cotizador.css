@@ -137,36 +137,62 @@
   border: 1.5px solid rgba(255, 255, 255, .1);
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, .03);
-  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color .2s ease;
+}
+
+/* Barrido en diagonal (misma familia que el botón, pero suave):
+   entra desde la izquierda al hover y se queda al elegir */
+.cotiz-tile-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 100%;
+  z-index: -1;
+  background: rgba(249, 115, 22, .16);
+  transform: translate3d(-115%, 0, 0) skew(30deg);
+  transition: transform .4s cubic-bezier(.3, 1, .8, 1);
 }
 
 .cotiz-tile-icon { font-size: 1.6rem; line-height: 1.2; }
+
+/* Íconos SVG (reemplazan al emoji). El tamaño sigue al del emoji (1.6rem). */
+.cotiz-tile-icon img { display: block; width: 1.6em; height: 1.6em; object-fit: contain; }
+/* Si el SVG es de un solo color y no se ve sobre el fondo oscuro, descomentá para forzarlo a blanco:
+.cotiz-tile-icon img { filter: brightness(0) invert(1); } */
 .cotiz-tile-body strong { font-size: .95rem; font-weight: 700; color: var(--white); }
 .cotiz-tile-body small  { font-size: .75rem; color: var(--muted); }
 
+/* Esquina marcada: triangulito naranja arriba a la derecha al elegir */
 .cotiz-tile-body::after {
   content: "✓";
   position: absolute;
-  top: .7rem;
-  right: .7rem;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 36px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: .7rem;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 3px 6px 0 0;
+  font-size: .72rem;
   font-weight: 800;
-  color: var(--white);
+  color: var(--violet-dark);
   background: var(--orange);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
   opacity: 0;
-  transform: scale(.6);
-  transition: opacity .2s ease, transform .2s ease;
+  transform: translate(10px, -10px);
+  transition: opacity .2s ease, transform .3s cubic-bezier(.3, 1, .8, 1);
 }
 
-.cotiz-tile:hover .cotiz-tile-body { border-color: rgba(249, 115, 22, .55); transform: translateY(-2px); }
-.cotiz-tile input:checked + .cotiz-tile-body { border-color: var(--orange); background: rgba(249, 115, 22, .12); }
-.cotiz-tile input:checked + .cotiz-tile-body::after { opacity: 1; transform: scale(1); }
+.cotiz-tile:hover .cotiz-tile-body { border-color: rgba(249, 115, 22, .55); }
+.cotiz-tile:hover .cotiz-tile-body::before,
+.cotiz-tile input:checked + .cotiz-tile-body::before { transform: translate3d(0, 0, 0) skew(30deg); }
+.cotiz-tile input:checked + .cotiz-tile-body { border-color: var(--orange); }
+.cotiz-tile input:checked + .cotiz-tile-body::after { opacity: 1; transform: none; }
 .cotiz-tile input:focus-visible + .cotiz-tile-body { outline: 2px solid var(--orange); outline-offset: 2px; }
 
 .cotiz-tile.is-wide { grid-column: 1 / -1; }
@@ -188,12 +214,30 @@
   color: var(--light);
   font-size: .85rem;
   font-weight: 600;
-  transition: border-color .2s ease, background .2s ease, color .2s ease;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.cotiz-chip-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 100%;
+  z-index: -1;
+  background: rgba(249, 115, 22, .22);
+  transform: translate3d(-115%, 0, 0) skew(30deg);
+  transition: transform .4s cubic-bezier(.3, 1, .8, 1);
 }
 
 .cotiz-chip:hover .cotiz-chip-body { border-color: rgba(249, 115, 22, .55); }
-.cotiz-chip input:checked + .cotiz-chip-body { border-color: var(--orange); background: rgba(249, 115, 22, .15); color: var(--white); }
-.cotiz-chip input[type="checkbox"]:checked + .cotiz-chip-body::before { content: "✓"; color: var(--orange); font-weight: 800; }
+.cotiz-chip:hover .cotiz-chip-body::before,
+.cotiz-chip input:checked + .cotiz-chip-body::before { transform: translate3d(0, 0, 0) skew(30deg); }
+.cotiz-chip input:checked + .cotiz-chip-body { border-color: var(--orange); color: var(--white); }
+.cotiz-chip input[type="checkbox"]:checked + .cotiz-chip-body::after { content: "✓"; order: -1; color: var(--orange); font-weight: 800; }
 .cotiz-chip input:focus-visible + .cotiz-chip-body { outline: 2px solid var(--orange); outline-offset: 2px; }
 
 
@@ -241,6 +285,71 @@ textarea.cotiz-input { resize: vertical; min-height: 110px; line-height: 1.5; }
 
 .cotiz-nav .btn:only-child { margin-left: auto; }
 .cotiz-nav .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+
+/* ---------- Botones ----------
+   From Uiverse.io by BHARGAVPATEL1244 - https://uiverse.io/BHARGAVPATEL1244/great-catfish-18
+   MIT License, Copyright (c) BHARGAVPATEL1244
+
+   Adaptado al cotizador: queda acotado a ".cotizador .btn" para no pisar el resto del sitio.
+   En reposo se ve la franja violeta oscura; al hacer hover se corre hacia la derecha y deja
+   ver el color de fondo (naranja). Funciona con o sin <span> adentro del botón. */
+.cotizador .btn {
+  --btn-bg: var(--orange);
+  --btn-cover: var(--violet-dark);
+
+  outline: none;
+  cursor: pointer;
+  border: 1.5px solid var(--btn-bg);
+  padding: 0.9rem 2rem;
+  margin: 0;
+  font-family: inherit;
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  letter-spacing: 0.05rem;
+  font-weight: 700;
+  font-size: 17px;
+  border-radius: 500px;
+  overflow: hidden;
+  background: var(--btn-bg);
+  background-image: none;
+  box-shadow: none;
+  transform: none;
+  color: var(--white);
+  transition: color 0.4s;
+}
+
+.cotizador .btn span {
+  position: relative;
+  z-index: 10;
+}
+
+.cotizador .btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 100%;
+  z-index: -1;
+  background: var(--btn-cover);
+  transform: skew(30deg);
+  transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
+}
+
+.cotizador .btn:hover:not(:disabled) {
+  color: var(--violet-dark);
+  transform: none;
+  box-shadow: none;
+}
+
+.cotizador .btn:hover:not(:disabled)::before { transform: translate3d(100%, 0, 0); }
+
+.cotizador .btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+/* Variante WhatsApp (mismo patrón, con el verde del sitio) */
+.cotizador .btn-whatsapp { --btn-bg: var(--whatsapp); }
 
 
 /* ---------- Resumen ---------- */
@@ -296,8 +405,10 @@ textarea.cotiz-input { resize: vertical; min-height: 110px; line-height: 1.5; }
 
 @media (prefers-reduced-motion: reduce) {
   .cotiz-panel.is-entering { animation: none; }
-  .cotiz-bar-fill, .cotiz-tile-body, .cotiz-tile-body::after { transition: none; }
+  .cotiz-bar-fill, .cotiz-tile-body, .cotiz-tile-body::before, .cotiz-tile-body::after,
+  .cotiz-chip-body, .cotiz-chip-body::before { transition: none; }
   .cotiz-tile:hover .cotiz-tile-body { transform: none; }
+  .cotizador .btn, .cotizador .btn::before { transition: none; }
 }
 
 

@@ -1,4 +1,3 @@
-
 /* =============================================
    SACUDE DEVS — Cotizador (armador de consulta)
    No muestra precios: el cliente elige qué necesita y se arma un mensaje
@@ -11,28 +10,29 @@
   if (!root) return;
 
   /* ─────────── CONFIG ─────────── */
+  /* "icono" puede ser un emoji o una ruta a un .svg (se dibuja como imagen). */
   const CONFIG = {
     whatsapp: '5493516345090',
     email: 'sacudedevs@gmail.com',
 
     servicios: [
-      { id: 'landing',       icono: '🚀', nombre: 'Landing Page',      detalle: '1-2 semanas' },
-      { id: 'website',       icono: '💻', nombre: 'Web Site',          detalle: '2-3 semanas' },
-      { id: 'menu',          icono: '📱', nombre: 'Menú Web (QR)',     detalle: '1 semana' },
-      { id: 'ecommerce',     icono: '🛒', nombre: 'E-commerce',        detalle: '3-4 semanas' },
-      { id: 'institucional', icono: '🏛️', nombre: 'Web Institucional', detalle: '3 semanas' },
-      { id: 'pyme',          icono: '📈', nombre: 'Web para PyMEs',    detalle: '2 semanas' },
-      { id: 'apps-web',      icono: '🧩', nombre: 'Apps web',          detalle: 'Soluciones a medida' },
+      { id: 'landing',       icono: 'assets/img/icon/landing-page.svg', nombre: 'Landing Page', detalle: '1-2 semanas' },
+      { id: 'website',       icono: 'assets/img/icon/website.svg', nombre: 'Web Site',          detalle: '2-3 semanas' },
+      { id: 'menu',          icono: 'assets/img/icon/menu-qr.svg', nombre: 'Menú Web (QR)',     detalle: '1 semana' },
+      { id: 'ecommerce',     icono: 'assets/img/icon/ecommerce.svg', nombre: 'E-commerce',        detalle: '3-4 semanas' },
+      { id: 'institucional', icono: 'assets/img/icon/institucional.svg', nombre: 'Web Institucional', detalle: '3 semanas' },
+      { id: 'pyme',          icono: 'assets/img/icon/pyme.svg', nombre: 'Web para PyMEs',    detalle: '2 semanas' },
+      { id: 'apps-web',      icono: 'assets/img/icon/apps-web.svg', nombre: 'Apps web',          detalle: 'Soluciones a medida' },
       {
         id: 'otras',
-        icono: '✨',
+        icono: 'assets/img/icon/otras.svg',
         nombre: 'Otras',
         detalle: 'Otros servicios o ideas',
         mensaje: 'Quiero consultar por otro servicio o solución digital'
       },
       {
         id: 'asesoria',
-        icono: '💬',
+        icono: 'assets/img/icon/asesoria.svg',
         nombre: 'Todavía no sé',
         detalle: 'Que me orienten',
         ancho: true,
@@ -136,6 +136,19 @@
     return node;
   }
 
+  /* Ícono del tile: si termina en .svg se dibuja como imagen, si no es un emoji */
+  function iconNode(icono) {
+    const span = el('span', { class: 'cotiz-tile-icon', 'aria-hidden': 'true' });
+
+    if (/\.svg$/i.test(icono)) {
+      span.append(el('img', { src: icono, alt: '', width: '26', height: '26' }));
+    } else {
+      span.textContent = icono;
+    }
+
+    return span;
+  }
+
   /* ─────────── Armado de la interfaz ─────────── */
   const stepLabel = el('span', {
     class: 'cotiz-step-label',
@@ -215,11 +228,7 @@
       },
       CONFIG.servicios.map((s) =>
         radio('cotiz-servicio', s, 'cotiz-tile', 'cotiz-tile-body', [
-          el('span', {
-            class: 'cotiz-tile-icon',
-            'aria-hidden': 'true',
-            text: s.icono
-          }),
+          iconNode(s.icono),
           el('strong', { text: s.nombre }),
           el('small', { text: s.detalle })
         ])
