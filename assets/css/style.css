@@ -507,7 +507,7 @@ h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
 .sobre-card-big {
   position: absolute;
   inset: 0;
-  background-image: url(../img/ejemplo\ coding.jpeg);
+  background-image: url(../img/ejemplo\ coding.jpg);
   background-size: cover;
   background-position: center;
   image-rendering: auto;
@@ -875,8 +875,8 @@ h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
 }
 
 .faq-item {
-  background: rgba(30,41,59,.5);
-  border: 1px solid rgba(255,255,255,.07);
+  background: var(--violet-dark);
+  border: 1px solid rgba(255,255,255,.2);
   border-radius: var(--radius-md);
   overflow: hidden;
   transition: border-color 0.25s ease, opacity .4s ease;
@@ -1380,3 +1380,7 @@ h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
 /* Link de la política de privacidad en el footer */
 .footer-bottom a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .footer-bottom a:hover { color: var(--white); }
+
+h2 {
+  margin-top: 0;
+}
